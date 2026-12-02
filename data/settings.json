@@ -1,0 +1,19 @@
+{
+  "pump_size": "MINI_9V",
+  "temperature_warning": 45,
+  "temperature_critical": 55,
+  "current_warning": 1.0,
+  "current_critical": 1.5,
+  "vibration_warning": 2.0,
+  "vibration_critical": 4.0,
+  "rpm_warning": 100,
+  "offline_seconds": 20,
+  "refresh_interval": 3000,
+  "dark_mode": false,
+  "machine_id": "PUMP-001",
+  "rpm_critical": 25,
+  "pump_control_mode": "ESP32_POLLING",
+  "auto_turn_off": false,
+  "relay_endpoint": "",
+  "data_retention": 500
+}

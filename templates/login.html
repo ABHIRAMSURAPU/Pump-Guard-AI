@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03172a">
+  <title>Sign in | PumpGuard AI</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #f1f7ff; background: #031629; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 38px; display: grid; place-items: center; overflow-x: hidden; background: radial-gradient(ellipse at 8% 45%, #03425a 0, #03243a 24%, transparent 52%), radial-gradient(ellipse at 93% 18%, #071d39 0, transparent 55%), linear-gradient(125deg,#031a2c,#020f22 80%); }
+    .login-shell { width: min(100%, 1360px); min-height: 790px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 2px solid #00d8e8; border-radius: 35px; background: linear-gradient(115deg,#041d31,#031326 55%,#04172b); box-shadow: 0 0 35px #00d9e844, 0 0 100px #00a9d322, 0 34px 110px #0009; }
+    .brand-panel { min-width: 0; position: relative; display: flex; flex-direction: column; padding: 54px 58px 42px; overflow: hidden; border-right: 1px solid #0c526b; background: radial-gradient(ellipse at 53% 54%,#053452 0, #04253c 38%,transparent 71%), linear-gradient(180deg,#05243a,#03172a); }
+    .brand-panel::before { position: absolute; content: ""; width: 120%; height: 190px; left: -10%; bottom: -85px; border: 2px solid #00d9e855; border-radius: 50%; transform: rotate(-5deg); box-shadow: 0 -14px 24px #00d6e811; }
+    .brand-panel::after { position: absolute; content: ""; width: 110%; height: 170px; left: -4%; bottom: -72px; border-top: 1px solid #00d9e855; border-radius: 50%; transform: rotate(6deg); }
+    .brand-logo { z-index: 1; display: flex; align-items: center; gap: 18px; }
+    .brand-mark { width: 65px; height: 72px; display: grid; place-items: center; color: #00e0ec; filter: drop-shadow(0 0 14px #00dce899); }
+    .brand-mark svg { width: 64px; height: 68px; }
+    .brand-name { font-size: 29px; line-height: 1.1; font-weight: 800; letter-spacing: -.5px; }
+    .brand-tagline { margin-top: 8px; color: #a9bfd1; font-size: 17px; }
+    .brand-content { position: relative; z-index: 1; margin-top: auto; }
+    .pump-image { width: min(100%, 440px); height: 285px; display: block; margin: 5px auto 2px; object-fit: contain; filter: drop-shadow(0 14px 27px #00b7ff44); }
+    .brand-content h1 { max-width: 600px; margin: 4px 0 15px; font-size: clamp(40px,4.1vw,58px); line-height: 1.13; letter-spacing: -1.8px; }
+    .brand-content h1 span { color: #04d8df; }
+    .brand-content p { max-width: 620px; margin: 0; color: #b5cadd; font-size: 19px; line-height: 1.55; }
+    .feature-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 26px; }
+    .feature { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px 8px; border: 1px solid #075477; border-radius: 21px; background: linear-gradient(145deg,#05283d99,#031a2dcc); color: #dceeff; text-align: center; font-size: 15px; font-weight: 650; line-height: 1.3; }
+    .feature svg { width: 43px; height: 43px; color: #00dbe8; filter: drop-shadow(0 0 8px #00dbe855); }
+    .form-panel { display: flex; align-items: center; justify-content: center; padding: 70px clamp(42px,5vw,88px); }
+    .login-form { width: 100%; max-width: 550px; }
+    .eyebrow { display: flex; align-items: center; gap: 18px; color: #00dadd; font-size: 16px; font-weight: 800; letter-spacing: .14em; }
+    .eyebrow::after { width: 67px; height: 5px; content: ""; display: block; border-radius: 8px; background: #00d9d3; }
+    h2 { margin: 34px 0 8px; font-size: clamp(44px,4vw,65px); line-height: 1.08; letter-spacing: -1.8px; }
+    .intro { margin: 22px 0 48px; color: #b3c6dc; font-size: 20px; }
+    .field-label { display: block; margin: 0 0 12px; color: #f0f5fc; font-size: 17px; font-weight: 700; }
+    .input-wrap { height: 66px; display: flex; align-items: center; gap: 17px; margin-bottom: 31px; padding: 0 20px; border: 1px solid #376280; border-radius: 15px; background: linear-gradient(100deg,#0a2740,#071d34); box-shadow: inset 0 1px 8px #0003; }
+    .input-wrap:focus-within { border-color: #00cedd; box-shadow: 0 0 0 3px #00d9e51e; }
+    .input-icon { width: 25px; height: 25px; flex: 0 0 auto; color: #00dce8; }
+    .input-wrap input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: #f4f8ff; font: inherit; font-size: 18px; }
+    .input-wrap input::placeholder { color: #9aafc2; opacity: 1; }
+    .reveal { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d6e6f3; cursor: pointer; }
+    .reveal svg { width: 22px; height: 22px; }
+    .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -2px 0 36px; color: #c4d3e3; font-size: 16px; }
+    .remember { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+    .remember input { width: 19px; height: 19px; accent-color: #00d8c7; }
+    .forgot { padding: 0; border: 0; background: none; color: #00dce1; font: inherit; font-weight: 700; cursor: pointer; }
+    .submit { width: 100%; min-height: 74px; display: flex; align-items: center; justify-content: center; gap: 17px; border: 0; border-radius: 17px; background: linear-gradient(100deg,#00d7c6,#00eb9d); color: #022422; font: inherit; font-size: 21px; font-weight: 850; cursor: pointer; box-shadow: 0 10px 26px #00deb333; }
+    .submit:hover { filter: brightness(1.08); }
+    .submit:disabled { opacity: .7; cursor: wait; }
+    .submit svg { width: 26px; height: 26px; }
+    .error { min-height: 22px; margin: 12px 0 14px; color: #ff8191; font-size: 14px; }
+    .or { display: flex; align-items: center; gap: 17px; margin: 24px 0; color: #d2deea; font-size: 18px; }
+    .or::before,.or::after { height: 1px; flex: 1; content: ""; background: #35546c; }
+    .demo { min-height: 70px; display: flex; align-items: center; gap: 15px; padding: 14px 20px; border: 1px solid #00aebe; border-radius: 16px; background: #05243a; color: #b7cde0; font-size: 17px; }
+    .demo svg { width: 29px; height: 29px; flex: 0 0 auto; color: #00dce8; }
+    .demo strong { color: #f2f7ff; }
+    @media (max-width: 1050px) { body { padding: 20px; } .login-shell { min-height: 700px; } .brand-panel { padding: 38px 34px; } .form-panel { padding: 46px 38px; } .pump-image { height: 230px; } .brand-content h1 { font-size: 43px; } .brand-content p { font-size: 16px; } .feature { min-height: 110px; font-size: 13px; } }
+    @media (max-width: 760px) { body { padding: 14px; } .login-shell { max-width: 560px; min-height: 0; grid-template-columns: 1fr; border-radius: 25px; } .brand-panel { min-height: 385px; padding: 28px 25px 24px; border-right: 0; border-bottom: 1px solid #0c526b; } .brand-mark,.brand-mark svg { width: 50px; height: 54px; } .brand-name { font-size: 22px; } .brand-tagline { font-size: 14px; } .pump-image { width: min(100%,330px); height: 175px; margin-top: 20px; } .brand-content h1 { margin-top: 0; font-size: 34px; } .brand-content p { font-size: 14px; } .feature-row { gap: 9px; margin-top: 18px; } .feature { min-height: 90px; gap: 6px; padding: 9px 4px; border-radius: 14px; font-size: 11px; } .feature svg { width: 30px; height: 30px; } .form-panel { padding: 35px 25px 32px; } .eyebrow { font-size: 12px; } h2 { margin-top: 22px; font-size: 39px; } .intro { margin: 13px 0 29px; font-size: 15px; } .field-label { font-size: 14px; } .input-wrap { height: 56px; gap: 12px; margin-bottom: 22px; padding: 0 14px; } .input-wrap input { font-size: 15px; } .form-options { margin-bottom: 25px; font-size: 13px; } .submit { min-height: 60px; font-size: 18px; } .demo { min-height: 58px; padding: 11px 13px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="brand-panel" aria-label="PumpGuard AI overview">
+      <div class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 70" fill="none"><path d="M32 3 57 13v20c0 16-10 26-25 34C17 59 7 49 7 33V13L32 3Z" stroke="currentColor" stroke-width="5"/><path d="M32 19 43 24v9c0 8-4 13-11 17-7-4-11-9-11-17v-9l11-5Z" fill="currentColor"/></svg></span>
+        <span><div class="brand-name">PumpGuard AI</div><div class="brand-tagline">Predictive Maintenance</div></span>
+      </div>
+      <div class="brand-content">
+        <img class="pump-image" src="{{ url_for('static', filename='images/pumpguard/pump.png') }}" alt="Industrial pump">
+        <h1>AI-Powered<br>Pump <span>Maintenance</span></h1>
+        <p>Monitor, predict, and prevent pump failures with real-time sensor data and machine learning insights.</p>
+        <div class="feature-row">
+          <div class="feature"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 40V26h9v14M20 40V15h9v25M33 40V7h9v33" stroke-linejoin="round"/></svg><span>Real-time<br>Monitoring</span></div>
+          <div class="feature"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 5v6m12-6v6M18 37v6m12-6v6M5 18h6m-6 12h6m26-12h6m-6 12h6M19 20h10v9H19z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Fault<br>Prediction</span></div>
+          <div class="feature"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="m28 4-18 24h13l-3 16 18-25H25l3-15Z" stroke-linejoin="round"/></svg><span>Predictive<br>Maintenance</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="form-panel">
+      <form class="login-form" id="loginForm">
+        <div class="eyebrow">Account Access</div>
+        <h2>Welcome Back</h2>
+        <p class="intro">Sign in to continue to PumpGuard AI.</p>
+        <label class="field-label" for="username">Username</label>
+        <div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2" stroke-linecap="round"/></svg><input id="username" name="username" autocomplete="username" placeholder="Enter username" required autofocus></div>
+        <label class="field-label" for="password">Password</label>
+        <div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required><button class="reveal" id="togglePassword" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg></button></div>
+        <div class="form-options"><label class="remember"><input id="remember" type="checkbox"> Remember me</label><button class="forgot" id="forgotPassword" type="button">Forgot password?</button></div>
+        <button class="submit" id="submitButton" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg> Sign In</button>
+        <p class="error" id="error" role="alert"></p>
+        <div class="or">or</div>
+        <div class="demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5.5 5.5 0 0 1 3.5 5.1V20" stroke-linecap="round"/></svg><span>Demo account:&nbsp; <strong>admin / admin123</strong></span></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("submitButton");
+    const error = document.getElementById("error");
+    const password = document.getElementById("password");
+    document.getElementById("togglePassword").addEventListener("click", (event) => {
+      const showing = password.type === "password";
+      password.type = showing ? "text" : "password";
+      event.currentTarget.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    });
+    document.getElementById("forgotPassword").addEventListener("click", () => {
+      error.textContent = "Please contact your PumpGuard administrator to reset your password.";
+    });
+    if (localStorage.getItem("pumpguardRememberedUser")) {
+      form.username.value = localStorage.getItem("pumpguardRememberedUser");
+      document.getElementById("remember").checked = true;
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      error.textContent = "";
+      button.disabled = true;
+      button.lastChild.textContent = " Signing in…";
+      try {
+        const response = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: form.username.value, password: password.value }) });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.error || "Sign-in failed. Check your details.");
+        if (document.getElementById("remember").checked) localStorage.setItem("pumpguardRememberedUser", form.username.value);
+        else localStorage.removeItem("pumpguardRememberedUser");
+        const requested = {{ next_path|tojson }};
+        window.location.replace(requested.startsWith("/") && !requested.startsWith("//") ? requested : "/dashboard");
+      } catch (err) {
+        error.textContent = err.message || "Unable to sign in. Please try again.";
+        button.disabled = false;
+        button.lastChild.textContent = " Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

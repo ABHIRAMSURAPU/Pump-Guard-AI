@@ -1,0 +1,158 @@
+{
+  "id": "e205d09e-7cc1-4820-b70c-b1dc7375f918",
+  "algorithm": "RANDOM_FOREST",
+  "training_date": "2026-12-02T21:37:29",
+  "training_samples": 207360,
+  "validation_samples": 51840,
+  "features": [
+    "Phase1_Current",
+    "Stator_Temperature",
+    "Motor_Speed",
+    "Vibration_X",
+    "Vibration_Y",
+    "Vibration_Z"
+  ],
+  "model_metadata": {
+    "estimator": "RandomForestClassifier",
+    "sklearn_version": "1.8.0",
+    "feature_order": [
+      "Phase1_Current",
+      "Stator_Temperature",
+      "Motor_Speed",
+      "Vibration_X",
+      "Vibration_Y",
+      "Vibration_Z"
+    ],
+    "target": "Failure_Code",
+    "train_file": "data/X_train.csv + data/y_train.csv",
+    "validation_file": "data/X_val.csv + data/y_val.csv"
+  },
+  "classes": {
+    "0": "NORMAL",
+    "1": "BEARING WEAR",
+    "2": "WINDING INSULATION DEGRADATION",
+    "3": "IMPELLER DAMAGE / CAVITATION",
+    "4": "MULTI-FAULT"
+  },
+  "accuracy": 0.8441,
+  "precision": 0.8209,
+  "recall": 0.8441,
+  "f1": 0.8318,
+  "confusion_matrix": [
+    [
+      40189,
+      78,
+      1142,
+      1235,
+      556
+    ],
+    [
+      450,
+      2418,
+      3,
+      4,
+      5
+    ],
+    [
+      2158,
+      1,
+      44,
+      69,
+      32
+    ],
+    [
+      1611,
+      1,
+      44,
+      53,
+      19
+    ],
+    [
+      655,
+      1,
+      11,
+      8,
+      1053
+    ]
+  ],
+  "confusion_labels": [
+    "NORMAL",
+    "BEARING WEAR",
+    "WINDING INSULATION DEGRADATION",
+    "IMPELLER DAMAGE / CAVITATION",
+    "MULTI-FAULT"
+  ],
+  "dataset": {
+    "training": {
+      "exists": true,
+      "path": "X_train.csv + y_train.csv",
+      "rows": 207360,
+      "columns": 7,
+      "features": 6,
+      "missing": 0,
+      "missing_values": 0,
+      "class_distribution": {
+        "NORMAL": 172800,
+        "BEARING WEAR": 11520,
+        "WINDING INSULATION DEGRADATION": 9216,
+        "IMPELLER DAMAGE / CAVITATION": 6912,
+        "MULTI-FAULT": 6912
+      }
+    },
+    "validation": {
+      "exists": true,
+      "path": "X_val.csv + y_val.csv",
+      "rows": 51840,
+      "columns": 7,
+      "features": 6,
+      "missing": 0,
+      "missing_values": 0,
+      "class_distribution": {
+        "NORMAL": 43200,
+        "BEARING WEAR": 2880,
+        "WINDING INSULATION DEGRADATION": 2304,
+        "IMPELLER DAMAGE / CAVITATION": 1728,
+        "MULTI-FAULT": 1728
+      }
+    },
+    "schema": {
+      "features": [
+        "Phase1_Current",
+        "Stator_Temperature",
+        "Motor_Speed",
+        "Vibration_X",
+        "Vibration_Y",
+        "Vibration_Z"
+      ],
+      "feature_count": 6,
+      "target": "Failure_Code"
+    }
+  },
+  "evaluation": "held-out validation split; estimator fitted only on X_train.csv/y_train.csv",
+  "feature_importance": [
+    {
+      "feature": "Vibration_Z",
+      "importance": 0.324465
+    },
+    {
+      "feature": "Vibration_Y",
+      "importance": 0.285404
+    },
+    {
+      "feature": "Vibration_X",
+      "importance": 0.219589
+    },
+    {
+      "feature": "Phase1_Current",
+      "importance": 0.057767
+    },
+    {
+      "feature": "Stator_Temperature",
+      "importance": 0.056655
+    },
+    {
+      "feature": "Motor_Speed",
+      "importance": 0.05612
+    }
+  ]
+}

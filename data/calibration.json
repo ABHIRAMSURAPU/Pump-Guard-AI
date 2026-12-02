@@ -1,0 +1,9 @@
+{
+  "temperature_offset": 0.0,
+  "current_multiplier": 1.0,
+  "current_offset": 0.0,
+  "rpm_pulses_per_rotation": 1.0,
+  "vibration_offset_x": 0.0,
+  "vibration_offset_y": 0.0,
+  "vibration_offset_z": 0.0
+}

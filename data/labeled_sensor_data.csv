@@ -1,0 +1,1 @@
+timestamp,temperature,current,rpm,vibration_x,vibration_y,vibration_z,failure_code,failure_label,ml_confidence,health_score,status,operator_label

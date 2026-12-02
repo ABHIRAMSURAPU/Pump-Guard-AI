@@ -1,0 +1,4 @@
+timestamp,failure_code,failure_label,confidence,reason,status
+2026-09-01T18:13:08.564447,4,FAILURE CODE 4,48.0,"High current, High vibration, ML predicted fault",NORMAL
+2026-09-01T18:49:47.871739,4,FAILURE CODE 4,44.85,"High current, High vibration, ML predicted fault",NORMAL
+2026-09-01T21:40:44.821360,4,FAILURE CODE 4,44.35,"High current, High vibration, ML predicted fault",NORMAL
